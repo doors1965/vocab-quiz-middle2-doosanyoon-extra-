@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>두산(윤) 중2 추가지문 — Vocabulary Quiz</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --acc:#1A3A5C;--acc2:#2C5282;--grn:#1E6B3C;--grn-l:#E3F5EB;
+  --red:#8B0000;--red-l:#FDEDEC;--bg:#F5F2EB;--sf:#FEFCF7;--sf2:#EEEBE3;
+  --ink:#1A1814;--ink2:#6B6760;--ink3:#A8A49E;
+  --bd:rgba(26,24,20,.13);--bds:rgba(26,24,20,.26);--r:10px;--rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+.nav{background:var(--acc);color:#fff;padding:0 .75rem;display:flex;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.nav-title{font-size:13px;font-weight:700;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;}
+.nav-tab{padding:13px 14px;font-size:13px;font-weight:600;cursor:pointer;border:none;border-bottom:3px solid transparent;color:rgba(255,255,255,.6);background:none;font-family:inherit;white-space:nowrap;transition:all .15s;}
+.nav-tab.active{color:#fff;border-bottom-color:#fff;}
+.nav-tab:hover{color:#fff;}
+.panel{display:none;padding:1rem 1rem 3rem;max-width:760px;margin:0 auto;}
+.panel.active{display:block;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:1.2rem;margin-bottom:1rem;}
+.ct{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;margin-bottom:.85rem;}
+.qgrid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:.35rem;}
+.qbtn{padding:5px 11px;border:1.5px solid var(--bds);border-radius:20px;background:var(--sf);color:var(--ink2);font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;user-select:none;font-family:inherit;}
+.qbtn:hover{background:var(--sf2);}
+.qbtn.on{background:var(--acc);color:#fff;border-color:var(--acc);}
+.lbtn{background:none;border:none;color:var(--acc);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit;}
+.ctr{font-size:12px;color:var(--ink2);margin-top:.4rem;}
+.ctr strong{color:var(--acc);}
+.opt-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:.55rem;}
+.ck{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer;}
+.ck input{width:15px;height:15px;accent-color:var(--acc);}
+input[type=text]{padding:7px 11px;border:1px solid var(--bds);border-radius:var(--r);font-size:13px;background:var(--sf);color:var(--ink);font-family:inherit;outline:none;}
+input[type=text]:focus{border-color:var(--acc);}
+.btn{padding:10px 18px;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .15s;}
+.btn-p{background:var(--acc);color:#fff;}
+.btn-p:hover{background:#0f2640;}
+.btn-s{background:var(--sf2);color:var(--ink);border:1px solid var(--bds);}
+.btn-s:hover{background:#ddd9d0;}
+.btn-g{background:var(--grn);color:#fff;}
+.btn-g:hover{background:#155230;}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem;}
+.st{font-size:12px;padding:8px 12px;border-radius:var(--r);margin-top:.65rem;display:none;}
+.ok{background:var(--grn-l);color:var(--grn);border:1px solid #a8dbb8;}
+.er{background:var(--red-l);color:var(--red);border:1px solid #f5c0c0;}
+.mc{border:2px solid var(--bds);border-radius:var(--rl);padding:1rem;cursor:pointer;transition:all .15s;margin-bottom:.65rem;}
+.mc:hover{border-color:var(--acc);}
+.mc.sel{border-color:var(--acc);background:#E3EEF7;}
+.mc-t{font-size:13px;font-weight:700;color:var(--ink);}
+.mc-d{font-size:12px;color:var(--ink2);margin-top:2px;}
+.stars{font-size:11px;margin-left:5px;vertical-align:middle;letter-spacing:1px;}
+.lscore{display:flex;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.6rem 1rem;margin-bottom:1rem;flex-wrap:wrap;}
+.ls{font-size:11px;color:var(--ink2);}
+.ls span{font-size:15px;font-weight:700;color:var(--ink);display:block;}
+.prog-t{height:4px;background:var(--sf2);border-radius:2px;margin-bottom:1.2rem;}
+.prog-f{height:4px;background:var(--acc);border-radius:2px;transition:width .3s;}
+.qcard{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:1.2rem;margin-bottom:.85rem;}
+.qmeta{display:flex;gap:5px;margin-bottom:.55rem;flex-wrap:wrap;align-items:center;}
+.qnum{font-size:11px;color:var(--ink3);}
+.badge{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:700;background:#E3EEF7;color:var(--acc);}
+.tbadge{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:700;background:#E3EEF7;color:var(--acc);}
+.qprompt{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:.4rem;line-height:1.5;}
+.opts{display:grid;gap:7px;}
+.obtn{text-align:left;background:var(--sf2);border:1.5px solid var(--bds);border-radius:var(--r);padding:9px 13px;font-size:13px;color:var(--ink);cursor:pointer;transition:all .15s;font-family:inherit;line-height:1.4;}
+.obtn:hover:not(:disabled){background:#ddd9d0;border-color:var(--acc);}
+.obtn.correct{background:var(--grn-l);border-color:var(--grn);color:var(--grn);font-weight:600;}
+.obtn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.obtn.reveal{background:var(--grn-l);border-color:var(--grn);color:var(--grn);}
+.frow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.finp{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid var(--bds);border-radius:var(--r);font-size:14px;font-family:inherit;background:var(--sf);color:var(--ink);outline:none;}
+.finp:focus{border-color:var(--acc);}
+.finp.correct{border-color:var(--grn);background:var(--grn-l);color:var(--grn);}
+.finp.wrong{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.expl{font-size:12px;color:var(--ink2);margin-top:.65rem;padding:7px 11px;background:var(--sf2);border-radius:var(--r);border-left:3px solid var(--acc);display:none;line-height:1.6;}
+.eng-def{font-size:11px;color:var(--acc);background:#E3EEF7;border-radius:6px;padding:3px 9px;display:inline-block;margin-bottom:.5rem;font-style:italic;}
+.score-emoji{font-size:2.8rem;text-align:center;margin:.75rem 0 .25rem;}
+.score-big{font-size:3rem;font-weight:700;color:var(--acc);text-align:center;}
+.score-sub{font-size:13px;color:var(--ink2);text-align:center;margin-bottom:1.25rem;}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:1.25rem;}
+.sbox{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem;text-align:center;}
+.sbox .v{font-size:1.5rem;font-weight:700;color:var(--ink);}
+.sbox .l{font-size:11px;color:var(--ink2);margin-top:2px;}
+.ritem{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem;margin-bottom:.5rem;border-left:3px solid var(--red);}
+.rword{font-size:13px;font-weight:700;}
+.rans{font-size:12px;margin-top:3px;line-height:1.55;}
+.cat-card{border:2px solid var(--bds);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.cat-card:hover{border-color:var(--acc);}
+.cat-card.cat-active{border-color:var(--acc);}
+.cat-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1rem;background:var(--sf2);gap:10px;}
+.cat-title{font-size:14px;font-weight:700;color:var(--ink);}
+.cat-desc{font-size:12px;color:var(--ink2);margin-top:2px;}
+.cat-arrow{font-size:13px;color:var(--acc);font-weight:700;flex-shrink:0;}
+.cat-body{padding:.75rem .75rem .25rem;}
+.cat-body .mc{margin-bottom:.5rem;}
+/* Lesson folder */
+.lesson-folder{margin-bottom:.5rem;}
+.lesson-btn{width:100%;display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem;background:var(--acc);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;text-align:left;transition:background .15s;}
+.lesson-btn:hover{background:#0f2640;}
+.lesson-btn.open{border-radius:8px 8px 0 0;}
+.lesson-arrow{font-size:11px;transition:transform .2s;margin-left:auto;}
+.lesson-btn.open .lesson-arrow{transform:rotate(90deg);}
+.lesson-body{display:none;background:#EAF0F7;border:1px solid var(--bds);border-top:none;border-radius:0 0 8px 8px;padding:.6rem .75rem;}
+.lesson-body.open{display:block;}
+.lesson-count{font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.2);color:#fff;}
+/* Reading */
+.reading-section{border-left:3px solid var(--acc);padding:.6rem .9rem;margin-bottom:.75rem;background:#f0f4f8;border-radius:0 var(--r) var(--r) 0;}
+.reading-num{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.8px;margin-bottom:.3rem;}
+.reading-text{font-size:12px;color:var(--ink2);line-height:1.8;}
+.reading-text mark{background:#fff3b0;color:var(--ink);border-radius:3px;padding:0 2px;}
+.reading-text .msg{display:block;margin:.4rem 0;padding:.4rem .7rem;background:#fff;border-radius:6px;border:1px solid var(--bds);font-style:italic;color:var(--ink);}
+.blog-entry{border-left:3px solid var(--acc);padding:.6rem .9rem;margin-bottom:.75rem;background:#f0f4f8;border-radius:0 var(--r) var(--r) 0;}
+.blog-date{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.8px;margin-bottom:.3rem;}
+.blog-text{font-size:12px;color:var(--ink2);line-height:1.8;}
+.blog-text mark{background:#fff3b0;color:var(--ink);border-radius:3px;padding:0 2px;}
+.read-tabs{display:flex;gap:6px;margin-bottom:.85rem;}
+.read-tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--bds);background:var(--sf);color:var(--ink2);font-family:inherit;transition:all .15s;}
+.read-tab.on{background:var(--acc);color:#fff;border-color:var(--acc);}
+.read-panel{display:none;}
+.read-panel.on{display:block;}
+@media(max-width:480px){
+  .nav-title{font-size:12px;}
+  .nav-tab{padding:12px 10px;font-size:11px;}
+  .qprompt{font-size:14px;}
+}
+@media print{
+  .nav,#s-setup,#s-quiz,.brow,#sc-retry,#sc-new,#sc-print{display:none !important;}
+  body{background:#fff !important;}
+  #s-score{display:block !important;}
+  .card{border:1px solid #ccc !important;}
+  .ritem{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-title">📚 두산(윤) 중2 추가지문 — Vocabulary Quiz</div>
+  <button class="nav-tab active" id="tab-btn-read">📖 Read</button>
+  <button class="nav-tab" id="tab-btn-teacher">🖥 Teacher</button>
+  <button class="nav-tab" id="tab-btn-student">📱 Student</button>
+</nav>
+
+<!-- READ PANEL -->
+<div class="panel active" id="panel-read">
+  <div class="read-tabs">
+    <button class="read-tab on" onclick="switchRead('추가1')">Funny Idioms</button>
+    <button class="read-tab" onclick="switchRead('추가2')">The Miser</button>
+    <button class="read-tab" onclick="switchRead('추가3')">Cornwall</button>
+  </div>
+
+  <!-- 추가1 -->
+  <div class="read-panel on" id="read-추가1">
+    <div class="card">
+      <div class="ct">추가1 — Funny Idioms</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.8;">You may not understand some English <mark>phrases</mark> when you try to read them <mark>according to</mark> the meaning of each word. We call these phrases English <mark>idioms</mark>. There are many <mark>funny</mark> <mark>idioms</mark> in English and here are some based on weather and <mark>climate</mark>.<br><br>
+      <mark>It's raining cats and dogs.</mark> It means it's raining <mark>hard</mark>. Another one is "<mark>make hay while the sun shines</mark>." If you make hay while the sun shines, you can <mark>make good use of</mark> the chance to do something while it <mark>lasts</mark>. You can also hear the expression "<mark>under the weather</mark>" very often. If you are under the weather, you are not feeling well. The last one is "to <mark>take a rain check</mark>". If you take a rain check on something, you have another chance to do the same thing later.</p>
+    </div>
+  </div>
+
+  <!-- 추가2 -->
+  <div class="read-panel" id="read-추가2">
+    <div class="card">
+      <div class="ct">추가2 — The Miser</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.8;">There lived a <mark>miser</mark> who <mark>hated</mark> spending his money. One day, he <mark>dug</mark> a big <mark>hole</mark> and <mark>hid</mark> his <mark>gold</mark> in it. He went to the <mark>spot</mark> very often to check if it was all there. A <mark>thief</mark> saw the miser count the gold and hide it again. After he left, the thief <mark>dug down</mark> and <mark>stole</mark> it. The miser, on his next visit, found the hole <mark>empty</mark> and began to cry. A <mark>neighbor</mark> heard him cry and asked, "What happened?"<br><br>
+      "My gold!" cried the miser, "Someone has <mark>robbed</mark> me!" The neighbor said, "Your gold in that hole? Why did you put it there? Why didn't you keep it in the house? You need to buy things with it, don't you?" "Buy something!" <mark>screamed</mark> the miser. "NEVER! I couldn't <mark>think of</mark> spending any of it." The neighbor said, "Then, don't be so sad. <mark>Bury</mark> a stone in the hole and <mark>look at</mark> it every day. You will feel the same as you did before because ____."</p>
+    </div>
+  </div>
+
+  <!-- 추가3 -->
+  <div class="read-panel" id="read-추가3">
+    <div class="card">
+      <div class="ct">추가3 — Cornwall</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.8;">Cornwall <mark>is located</mark> at the <mark>westernmost</mark> part of the South West Peninsula of the U.K. Cornwall's <mark>unique</mark> culture, <mark>spectacular</mark> <mark>landscape</mark>, and <mark>mild</mark> climate make it a popular <mark>tourist destination</mark>. This special place <mark>is famous for</mark> its many miles of beaches and <mark>cliffs</mark>, country gardens, museums, and <mark>unique</mark> <mark>attractions</mark> such as the Minack Theatre and St Michael's Mount.<br><br>
+      The Minack Theatre is a world-famous <mark>open-air</mark> theater, on the cliffs of Cornwall's coast. It <mark>looks like</mark> a thousand-year-old theater, but it is <mark>actually</mark> about 100 years old. Visitors can <mark>explore</mark> this <mark>awesome</mark> cliff theater and enjoy dramas, musicals, and opera.<br><br>
+      St Michael's Mount is like something from a <mark>fairy tale</mark>. It's a small island, but you can go there by boat or <mark>on foot</mark>. You can <mark>climb up</mark> to the castle and see the great view of the sea. You can also visit the beautiful gardens and <mark>discover</mark> special plants and flowers.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- TEACHER PANEL -->
+<div class="panel" id="panel-teacher">
+  <div class="card">
+    <div class="ct">Step 1 — Select words</div>
+    <div id="tq-grid"></div>
+    <div style="display:flex;gap:10px;margin-bottom:.5rem;margin-top:.4rem;">
+      <button class="lbtn" id="tq-all">Select all</button>
+      <button class="lbtn" id="tq-clr">Clear all</button>
+    </div>
+    <div class="ctr" id="tq-ctr">0 words selected</div>
+  </div>
+  <div class="card">
+    <div class="ct">Step 2 — Quiz columns</div>
+    <div class="opt-row">
+      <label class="ck"><input type="checkbox" id="t-ko" checked><span>① Korean meaning</span></label>
+      <label class="ck"><input type="checkbox" id="t-en"><span>② English word</span></label>
+      <label class="ck"><input type="checkbox" id="t-fi" checked><span>③ Fill in the blank</span></label>
+      <label class="ck"><input type="checkbox" id="t-po"><span>④ Part of speech</span></label>
+      <label class="ck"><input type="checkbox" id="t-ky" checked><span>Include answer key</span></label>
+    </div>
+    <div style="margin-top:.5rem;">
+      <label style="font-size:13px;color:var(--ink2);">Class / 반: <input type="text" id="t-cls" placeholder="e.g. 2-3반" style="width:130px;margin-left:6px;"></label>
+    </div>
+    <div class="opt-row" style="margin-top:.65rem;">
+      <label class="ck"><input type="checkbox" id="t-sh" checked><span>Shuffle order</span></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Step 3 — Generate</div>
+    <div class="brow">
+      <button class="btn btn-s" id="t-prev-btn">👁 Preview</button>
+      <button class="btn btn-p" id="t-gen-btn">⬇ Download Excel Quiz</button>
+    </div>
+    <div class="st" id="t-status"></div>
+    <div id="t-preview" style="overflow-x:auto;margin-top:.5rem;font-size:12px;"></div>
+  </div>
+</div>
+
+<!-- STUDENT PANEL -->
+<div class="panel" id="panel-student">
+  <div id="s-setup">
+    <div class="card">
+      <div class="ct">Select words</div>
+      <div id="sq-grid"></div>
+      <div style="display:flex;gap:10px;margin-bottom:.5rem;margin-top:.4rem;">
+        <button class="lbtn" id="sq-all">Select all</button>
+        <button class="lbtn" id="sq-clr">Clear all</button>
+      </div>
+      <div class="ctr" id="sq-ctr">0 words selected</div>
+    </div>
+    <div class="card">
+      <div class="ct">Quiz type : <span style="font-size:11px;color:#000;font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;">👆 Choose what to study!</span></div>
+      <div class="cat-card" id="cat-vocab" onclick="toggleCat('vocab')">
+        <div class="cat-header">
+          <div><div class="cat-title">① 📚 Let's Study Vocabulary!</div><div class="cat-desc">Word meaning, spelling &amp; definition quizzes</div></div>
+          <div class="cat-arrow" id="arrow-vocab">▼</div>
+        </div>
+        <div class="cat-body" id="body-vocab" style="display:none;">
+          <div class="mc sel" id="mode-mc"><div class="mc-t">Multiple choice 객관식 <span class="stars">⭐⭐</span></div><div class="mc-d">4 options — pick the correct Korean meaning</div></div>
+          <div class="mc" id="mode-w1"><div class="mc-t">✍️ Type 1 — Korean → English <span class="stars">⭐⭐⭐</span></div><div class="mc-d">See Korean meaning → type the English word</div></div>
+          <div class="mc" id="mode-w2"><div class="mc-t">✍️ Type 2 — Definition → English <span class="stars">⭐⭐⭐</span></div><div class="mc-d">See English definition → type the English word</div></div>
+        </div>
+      </div>
+      <div class="cat-card" id="cat-sent" onclick="toggleCat('sent')" style="margin-top:.6rem;">
+        <div class="cat-header">
+          <div><div class="cat-title">② 📝 Let's Study Sentences!</div><div class="cat-desc">Fill in blanks &amp; rebuild example sentences</div></div>
+          <div class="cat-arrow" id="arrow-sent">▶</div>
+        </div>
+        <div class="cat-body" id="body-sent" style="display:none;">
+          <div class="mc" id="mode-fi2"><div class="mc-t">✏️ Fill in the blank + 🇰🇷 <span class="stars">⭐⭐</span></div><div class="mc-d">Korean translation shown as scaffold</div></div>
+          <div class="mc" id="mode-fi"><div class="mc-t">✏️ Fill in the blank <span class="stars">⭐⭐⭐</span></div><div class="mc-d">Type the missing word — no Korean hint</div></div>
+          <div class="mc" id="mode-scr"><div class="mc-t">🔀 Sentence Scramble <span class="stars">⭐⭐⭐⭐⭐</span></div><div class="mc-d">Click words to rebuild the sentence in order</div></div>
+          <div class="mc" id="mode-scr2"><div class="mc-t">🌈 Medium Scramble <span class="stars">⭐⭐⭐</span></div><div class="mc-d">Words colour-coded by part of speech as a hint</div></div>
+          <div class="mc" id="mode-scr3"><div class="mc-t">🧩 Easy Scramble — Chunks <span class="stars">⭐⭐</span></div><div class="mc-d">Arrange meaningful phrase chunks in the right order</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Options</div>
+      <div class="opt-row">
+        <label class="ck"><input type="checkbox" id="s-sh" checked><span>Shuffle questions</span></label>
+        <label class="ck"><input type="checkbox" id="s-rv"><span>Show explanation after each answer</span></label>
+      </div>
+      <div style="margin-top:.6rem;font-size:13px;color:var(--ink2);">
+        Name: <input type="text" id="s-name" placeholder="이름을 입력하세요 *" style="width:180px;margin-left:6px;border:1.5px solid var(--bds);">
+        <span style="font-size:11px;color:var(--red);margin-left:4px;">* 필수</span>
+      </div>
+    </div>
+    <button class="btn btn-g" id="s-start" style="width:100%;padding:13px;font-size:15px;">Start Quiz →</button>
+    <div class="st" id="s-status"></div>
+  </div>
+
+  <div id="s-quiz" style="display:none;">
+    <div class="lscore">
+      <div class="ls"><span id="ls-c">0</span>Correct ✓</div>
+      <div class="ls"><span id="ls-w">0</span>Wrong ✗</div>
+      <div class="ls"><span id="ls-r">—</span>Left</div>
+      <div class="ls"><span id="ls-p">—</span>Score</div>
+    </div>
+    <div class="prog-t"><div class="prog-f" id="prog" style="width:0%"></div></div>
+    <div id="q-container"></div>
+    <div class="brow" style="margin-top:1rem;">
+      <button class="btn btn-s" id="s-reveal">Reveal all</button>
+      <button class="btn btn-p" id="s-results">See results →</button>
+    </div>
+  </div>
+
+  <div id="s-score" style="display:none;">
+    <div class="card">
+      <div style="text-align:right;margin-bottom:.25rem;"><span id="sc-tasktype" style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;background:#E3EEF7;color:#1A3A5C;"></span></div>
+      <div id="sc-selection" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:.6rem;"></div>
+      <div class="score-emoji" id="sc-emoji"></div>
+      <div class="score-big" id="sc-pct"></div>
+      <div class="score-sub" id="sc-sub"></div>
+      <div style="font-size:12px;color:var(--ink2);font-weight:700;text-align:center;margin-bottom:.75rem;" id="sc-datetime"></div>
+      <div id="sc-encourage" style="font-size:13px;font-weight:600;padding:10px 14px;border-radius:10px;text-align:center;margin-bottom:1rem;border:1.5px solid;"></div>
+      <div class="sgrid" id="sc-grid"></div>
+    </div>
+    <div class="card"><div class="ct">Wrong answers — review</div><div id="sc-review"></div></div>
+    <div class="brow">
+      <button class="btn btn-p" id="sc-retry">Try again ↺</button>
+      <button class="btn btn-s" id="sc-new">New quiz</button>
+      <button class="btn btn-s" id="sc-print" onclick="printResult()" style="background:#1E6B3C;color:#fff;border-color:#1E6B3C;">🖨 Save / Print</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── LESSON MAP ─────────────────────────────────────────────────────────
+// Add new lessons here as you go
+var LESSONS=[
+  {label:'Lesson 1', dates:[
+    {tag:'추가1', title:'Funny Idioms'},
+    {tag:'추가2', title:'The Miser'},
+    {tag:'추가3', title:'Cornwall'}
+  ]}
+  // {label:'Lesson 2', dates:[{tag:'추가4',title:'...'},{tag:'추가5',title:'...'},{tag:'추가6',title:'...'}]}
+];
+
+// ── WORD LIST ───────────────────────────────────────────────────────────
+// Format: [word, pos, Korean, example sentence, tag]
+// Add new lesson words at the bottom
+var WL=[
+// ── 추가지문 Lesson 1 ──
+["phrase","n.","구, 어구","You may not understand some English phrases when you try to read them according to the meaning of each word.","추가1"],
+["according to","prep. phrase","~에 따라, ~에 의하면","You may not understand some English phrases when you try to read them according to the meaning of each word.","추가1"],
+["idiom","n.","관용어, 이디엄","We call these phrases English idioms.","추가1"],
+["funny","adj.","재미있는, 우스운","There are many funny idioms in English.","추가1"],
+["climate","n.","기후","There are many funny idioms in English based on weather and climate.","추가1"],
+["it's raining cats and dogs","idiom","비가 억수같이 내리다","It's raining cats and dogs.","추가1"],
+["hard","adv.","세게, 많이","It means it's raining hard.","추가1"],
+["make hay while the sun shines","idiom","기회를 놓치지 말고 활용하다","If you make hay while the sun shines, you can make good use of the chance to do something while it lasts.","추가1"],
+["make good use of","idiom","~을 잘 활용하다","You can make good use of the chance to do something while it lasts.","추가1"],
+["last","v.","지속되다","You can make good use of the chance to do something while it lasts.","추가1"],
+["under the weather","idiom","몸이 좋지 않은","If you are under the weather, you are not feeling well.","추가1"],
+["take a rain check","idiom","다음 기회로 미루다","If you take a rain check on something, you have another chance to do the same thing later.","추가1"],
+["miser","n.","구두쇠, 자린고비","There lived a miser who hated spending his money.","추가2"],
+["hate","v.","몹시 싫어하다","There lived a miser who hated spending his money.","추가2"],
+["dig","v.","파다","One day, he dug a big hole and hid his gold in it.","추가2"],
+["hole","n.","구멍","One day, he dug a big hole and hid his gold in it.","추가2"],
+["hide","v.","숨기다","He dug a big hole and hid his gold in it.","추가2"],
+["gold","n.","금, 금화","He dug a big hole and hid his gold in it.","추가2"],
+["spot","n.","장소, 지점","He went to the spot very often to check if it was all there.","추가2"],
+["thief","n.","도둑","A thief saw the miser count the gold and hide it again.","추가2"],
+["steal","v.","훔치다","The thief dug down and stole it.","추가2"],
+["dig down","phrasal v.","땅을 파 내려가다","The thief dug down and stole it.","추가2"],
+["empty","adj.","텅 빈","The miser found the hole empty and began to cry.","추가2"],
+["neighbor","n.","이웃","A neighbor heard him cry and asked, \"What happened?\"","추가2"],
+["rob","v.","강도질하다, 빼앗다","Someone has robbed me!","추가2"],
+["scream","v.","소리치다, 비명을 지르다","\"Buy something!\" screamed the miser.","추가2"],
+["think of","phrasal v.","~을 생각하다","I couldn't think of spending any of it.","추가2"],
+["bury","v.","묻다","Bury a stone in the hole and look at it every day.","추가2"],
+["look at","phrasal v.","~을 바라보다","Bury a stone in the hole and look at it every day.","추가2"],
+["be located","phrasal v.","~에 위치하다","Cornwall is located at the westernmost part of the South West Peninsula of the U.K.","추가3"],
+["westernmost","adj.","가장 서쪽의","Cornwall is located at the westernmost part of the South West Peninsula of the U.K.","추가3"],
+["unique","adj.","독특한","Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.","추가3"],
+["spectacular","adj.","장관인, 멋진","Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.","추가3"],
+["landscape","n.","경치, 풍경","Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.","추가3"],
+["mild","adj.","온화한","Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.","추가3"],
+["tourist destination","n. phrase","관광지","Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.","추가3"],
+["be famous for","phrasal v.","~으로 유명하다","This special place is famous for its many miles of beaches and cliffs.","추가3"],
+["cliff","n.","절벽","This special place is famous for its many miles of beaches and cliffs.","추가3"],
+["attraction","n.","명소, 볼거리","Cornwall has unique attractions such as the Minack Theatre and St Michael's Mount.","추가3"],
+["open-air","adj.","야외의","The Minack Theatre is a world-famous open-air theater.","추가3"],
+["look like","phrasal v.","~처럼 보이다","It looks like a thousand-year-old theater, but it is actually about 100 years old.","추가3"],
+["actually","adv.","사실은, 실제로","It looks like a thousand-year-old theater, but it is actually about 100 years old.","추가3"],
+["explore","v.","탐험하다, 둘러보다","Visitors can explore this awesome cliff theater and enjoy dramas, musicals, and opera.","추가3"],
+["awesome","adj.","멋진, 굉장한","Visitors can explore this awesome cliff theater.","추가3"],
+["fairy tale","n. phrase","동화","St Michael's Mount is like something from a fairy tale.","추가3"],
+["on foot","adv. phrase","걸어서","You can go there by boat or on foot.","추가3"],
+["climb up","phrasal v.","올라가다","You can climb up to the castle and see the great view of the sea.","추가3"],
+["discover","v.","발견하다","You can also visit the beautiful gardens and discover special plants and flowers.","추가3"]
+// ── Lesson 2 onwards: append here ──
+];
+
+var DEFS={
+"phrase":"a group of words that has a special meaning together",
+"according to":"as stated by someone or something",
+"idiom":"an expression whose meaning is different from the literal meaning of the words",
+"funny":"causing laughter or amusement",
+"climate":"the typical weather conditions in an area over a long period",
+"it's raining cats and dogs":"it is raining very heavily",
+"hard":"with a lot of force or effort; heavily",
+"make hay while the sun shines":"to make good use of an opportunity while it is available",
+"make good use of":"to use something in a beneficial or effective way",
+"last":"to continue for a period of time",
+"under the weather":"feeling slightly ill or unwell",
+"take a rain check":"to decline an offer but suggest you might accept it at a later time",
+"miser":"a person who is very unwilling to spend money",
+"hate":"to strongly dislike someone or something",
+"dig":"to make a hole by removing earth or another material",
+"hole":"an opening or hollow space in something",
+"hide":"to put something where it cannot easily be seen or found",
+"gold":"a precious yellow metal used as money or jewellery",
+"spot":"a particular place or location",
+"thief":"a person who steals things from others",
+"steal":"to take something that belongs to someone else without permission",
+"dig down":"to dig further into the ground",
+"empty":"containing nothing; having no contents",
+"neighbor":"a person who lives next to or near you",
+"rob":"to steal from a person or place, often using threats",
+"scream":"to cry out loudly in a high voice",
+"think of":"to consider or have a thought about something",
+"bury":"to place something in the ground and cover it with earth",
+"look at":"to direct your eyes towards something",
+"be located":"to be situated or positioned in a particular place",
+"westernmost":"furthest to the west",
+"unique":"being the only one of its kind; very special or unusual",
+"spectacular":"very impressive or dramatic to look at",
+"landscape":"the visible features of an area of land; the scenery",
+"mild":"gentle and not extreme; (of climate) not very cold or hot",
+"tourist destination":"a place that people travel to for pleasure",
+"be famous for":"to be well known because of something",
+"cliff":"a steep rock face, especially at the edge of the sea",
+"attraction":"a place or thing that draws visitors because it is interesting",
+"open-air":"taking place outdoors; in the open air",
+"look like":"to appear similar to something; to seem to be",
+"actually":"in fact; in reality; used to correct a misunderstanding",
+"explore":"to travel through an area to learn about it",
+"awesome":"extremely impressive or very good",
+"fairy tale":"a traditional story with magical events and characters",
+"on foot":"by walking rather than using a vehicle",
+"climb up":"to go upward using your hands and feet, or by walking up",
+"discover":"to find or learn about something for the first time"
+};
+
+var KO_SENT={
+"It's raining cats and dogs.":"비가 억수같이 내리고 있다.",
+"It means it's raining hard.":"그것은 비가 세게 내린다는 의미이다.",
+"If you make hay while the sun shines, you can make good use of the chance to do something while it lasts.":"해가 빛날 때 건초를 만들어라 — 기회가 있을 때 잘 활용하라는 뜻이다.",
+"You can make good use of the chance to do something while it lasts.":"기회가 지속되는 동안 그것을 잘 활용할 수 있다.",
+"If you are under the weather, you are not feeling well.":"몸이 좋지 않다면, 기분이 좋지 않은 것이다.",
+"If you take a rain check on something, you have another chance to do the same thing later.":"무언가에 대해 다음 기회로 미룬다면, 나중에 같은 일을 할 또 다른 기회를 갖게 된다.",
+"There lived a miser who hated spending his money.":"자신의 돈 쓰는 것을 몹시 싫어하는 구두쇠가 살았다.",
+"One day, he dug a big hole and hid his gold in it.":"어느 날, 그는 큰 구멍을 파고 그 안에 금을 숨겼다.",
+"He went to the spot very often to check if it was all there.":"그는 금이 모두 그곳에 있는지 확인하러 그 장소에 매우 자주 갔다.",
+"A thief saw the miser count the gold and hide it again.":"한 도둑이 구두쇠가 금을 세고 다시 숨기는 것을 보았다.",
+"The thief dug down and stole it.":"도둑은 땅을 파 내려가 그것을 훔쳤다.",
+"The miser found the hole empty and began to cry.":"구두쇠는 구멍이 비어 있는 것을 발견하고 울기 시작했다.",
+"Someone has robbed me!":"누군가 나를 털어갔어요!",
+"I couldn't think of spending any of it.":"나는 그것 중 어느 것도 쓸 생각을 할 수 없었다.",
+"Bury a stone in the hole and look at it every day.":"구멍에 돌을 묻고 매일 그것을 바라보세요.",
+"Cornwall is located at the westernmost part of the South West Peninsula of the U.K.":"콘월은 영국 남서부 반도의 가장 서쪽 끝에 위치해 있다.",
+"Cornwall's unique culture, spectacular landscape, and mild climate make it a popular tourist destination.":"콘월의 독특한 문화, 장관인 풍경, 그리고 온화한 기후가 그곳을 인기 있는 관광지로 만든다.",
+"This special place is famous for its many miles of beaches and cliffs.":"이 특별한 장소는 수 마일에 걸친 해변과 절벽으로 유명하다.",
+"Cornwall has unique attractions such as the Minack Theatre and St Michael's Mount.":"콘월에는 미낵 극장과 세인트 마이클스 마운트 같은 독특한 명소가 있다.",
+"The Minack Theatre is a world-famous open-air theater.":"미낵 극장은 세계적으로 유명한 야외 극장이다.",
+"It looks like a thousand-year-old theater, but it is actually about 100 years old.":"천 년이 된 극장처럼 보이지만, 실제로는 약 100년 정도 됐다.",
+"Visitors can explore this awesome cliff theater and enjoy dramas, musicals, and opera.":"방문객들은 이 멋진 절벽 극장을 탐험하고 드라마, 뮤지컬, 오페라를 즐길 수 있다.",
+"Visitors can explore this awesome cliff theater.":"방문객들은 이 멋진 절벽 극장을 탐험할 수 있다.",
+"St Michael's Mount is like something from a fairy tale.":"세인트 마이클스 마운트는 동화에서 나온 것 같은 곳이다.",
+"You can go there by boat or on foot.":"그곳에 배나 걸어서 갈 수 있다.",
+"You may not understand some English phrases when you try to read them according to the meaning of each word.":"각 단어의 뜻에 따라 읽으려 하면 어떤 영어 표현들은 이해하지 못할 수도 있다.",
+"We call these phrases English idioms.":"우리는 이런 표현들을 영어 관용어라고 부른다.",
+"There are many funny idioms in English.":"영어에는 재미있는 관용어가 많이 있다.",
+"There are many funny idioms in English based on weather and climate.":"영어에는 날씨와 기후에 기반한 재미있는 관용어가 많이 있다.",
+"He dug a big hole and hid his gold in it.":"그는 큰 구멍을 파고 그 안에 금을 숨겼다.",
+"You can climb up to the castle and see the great view of the sea.":"성까지 올라가서 멋진 바다 경치를 볼 수 있다.",
+"You can also visit the beautiful gardens and discover special plants and flowers.":"아름다운 정원을 방문하고 특별한 식물과 꽃을 발견할 수도 있다."
+};
+
+// ── STATE ───────────────────────────────────────
+var ALL_DATES=[...new Set(WL.map(function(w){return w[4];}))];
+var tSel=new Set(),sSel=new Set();
+var quizWords=[],answered={},correct=0,wrong=0,quizMode='mc';
+
+// ── HELPERS ─────────────────────────────────────
+function toggleCat(cat){
+  var body=document.getElementById('body-'+cat),arrow=document.getElementById('arrow-'+cat),card=document.getElementById('cat-'+cat);
+  if(!body||!arrow||!card)return;
+  var isOpen=body.style.display!=='none';
+  body.style.display=isOpen?'none':'block';
+  arrow.textContent=isOpen?'▶':'▼';
+  card.classList.toggle('cat-active',!isOpen);
+}
+function shuffle(a){var b=[].concat(a);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function makeFill(word,sentence){
+  var clean=word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  var re=new RegExp(clean,'i');
+  if(re.test(sentence))return sentence.replace(re,'________');
+  var fw=word.split(' ')[0];
+  if(fw.length>3){var re2=new RegExp('\\b'+fw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*\\b','i');if(re2.test(sentence))return sentence.replace(re2,'________');}
+  return sentence+' ['+word+']';
+}
+function showStatus(id,msg,cls){var el=document.getElementById(id);el.textContent=msg;el.className='st '+cls;el.style.display='block';}
+function switchRead(lesson){
+  document.querySelectorAll('.read-panel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.read-tab').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('read-'+lesson).classList.add('on');
+  event.target.classList.add('on');
+}
+function buildGrid(cid,selSet,ctrId){
+  var g=document.getElementById(cid);if(!g)return;
+  LESSONS.forEach(function(lesson){
+    var totalW=WL.filter(function(w){
+      return lesson.dates.some(function(d){return w[4]===d.tag;});
+    }).length;
+    var div=document.createElement('div');div.className='lesson-folder';
+    var btn=document.createElement('button');btn.className='lesson-btn';btn.type='button';
+    btn.innerHTML='📁 '+lesson.label+' <span class="lesson-count">'+totalW+' words</span><span class="lesson-arrow">▶</span>';
+    var body=document.createElement('div');body.className='lesson-body';
+    btn.addEventListener('click',function(){btn.classList.toggle('open');body.classList.toggle('open');});
+    var qrow=document.createElement('div');qrow.className='qgrid';qrow.style.marginBottom='.35rem';
+    lesson.dates.forEach(function(d){
+      var wc=WL.filter(function(w){return w[4]===d.tag;}).length;
+      var b=document.createElement('button');b.className='qbtn';b.type='button';
+      b.textContent=d.tag+' — '+d.title+' ('+wc+'w)';
+      b.addEventListener('click',function(){
+        b.classList.toggle('on');
+        if(selSet.has(d.tag))selSet.delete(d.tag);else selSet.add(d.tag);
+        updateCtr(selSet,ctrId);
+      });
+      qrow.appendChild(b);
+    });
+    var lrow=document.createElement('div');lrow.style.cssText='display:flex;gap:8px;margin-top:.25rem;';
+    var lall=document.createElement('button');lall.className='lbtn';lall.textContent='Select Lesson';lall.type='button';
+    lall.addEventListener('click',(function(les,row){return function(){
+      les.dates.forEach(function(d){selSet.add(d.tag);});
+      row.querySelectorAll('.qbtn').forEach(function(b){b.classList.add('on');});
+      updateCtr(selSet,ctrId);
+    };})(lesson,qrow));
+    var lclr=document.createElement('button');lclr.className='lbtn';lclr.textContent='Clear Lesson';lclr.type='button';
+    lclr.addEventListener('click',(function(les,row){return function(){
+      les.dates.forEach(function(d){selSet.delete(d.tag);});
+      row.querySelectorAll('.qbtn').forEach(function(b){b.classList.remove('on');});
+      updateCtr(selSet,ctrId);
+    };})(lesson,qrow));
+    lrow.appendChild(lall);lrow.appendChild(lclr);
+    body.appendChild(qrow);body.appendChild(lrow);
+    div.appendChild(btn);div.appendChild(body);g.appendChild(div);
+  });
+}
+function updateCtr(sel,ctrId){
+  var n=WL.filter(function(w){return sel.has(w[4]);}).length;
+  var el=document.getElementById(ctrId);
+  if(el)el.innerHTML='<strong>'+n+'</strong> words selected';
+}
+function getDecoys(ko){
+  var pool=WL.filter(function(w){return w[2]!==ko;}).map(function(w){return w[2];});
+  return shuffle(pool).slice(0,3);
+}
+function updateLive(){
+  var total=quizWords.length,done=correct+wrong;
+  document.getElementById('ls-c').textContent=correct;
+  document.getElementById('ls-w').textContent=wrong;
+  document.getElementById('ls-r').textContent=total-done;
+  document.getElementById('ls-p').textContent=done>0?Math.round(correct/done*100)+'%':'—';
+  document.getElementById('prog').style.width=(total>0?done/total*100:0)+'%';
+}
+function renderQuiz(){var c=document.getElementById('q-container');c.innerHTML='';quizWords.forEach(function(w,i){c.appendChild(makeQCard(w,i));});}
+function showExpl(idx,word,ko,pos,ex){
+  var el=document.getElementById('expl_'+idx);
+  if(el){el.innerHTML='<strong>'+word+'</strong> <span style="color:var(--ink3);">'+pos+'</span><br>'+(DEFS[word]?'<span class="eng-def">💡 '+DEFS[word]+'</span><br>':'')+'<span style="color:var(--grn);font-size:12px;">🇰🇷 '+ko+'</span><br><span style="color:var(--ink3);font-size:11px;font-style:italic;">'+ex+'</span>';el.style.display='block';}
+}
+function printResult(){var s=document.createElement('style');s.id='pt';s.textContent='@media print{#s-score{display:block !important;}}';document.head.appendChild(s);window.print();setTimeout(function(){var e=document.getElementById('pt');if(e)e.parentNode.removeChild(e);},1000);}
+
+// ── MAKE Q CARD ─────────────────────────────────
+function makeQCard(w,idx){
+  var word=w[0],pos=w[1],ko=w[2],ex=w[3],tag=w[4];
+  var div=document.createElement('div');div.className='qcard';div.id='card_'+idx;
+  var type=quizMode==='mc'?'mc_ko':quizMode==='w1'?'write_ko':quizMode==='w2'?'write_def':
+           quizMode==='fi'?'fill':quizMode==='fi2'?'fill2':quizMode==='scr'?'scramble':
+           quizMode==='scr2'?'scramble2':quizMode==='scr3'?'scramble3':'mc_ko';
+  var tbadges={'mc_ko':'English → Korean','write_ko':'✍️ Korean → Type English','write_def':'✍️ Definition → Type English','fill2':'✏️ Fill + 🇰🇷','fill':'Fill in the blank','scramble':'🔀 Scramble','scramble2':'🌈 Medium Scramble','scramble3':'🧩 Easy Chunks'};
+  div.innerHTML='<div class="qmeta"><span class="qnum">Q'+(idx+1)+'/'+quizWords.length+'</span><span class="badge">'+tag+'</span><span class="tbadge">'+tbadges[type]+'</span></div>';
+
+  if(type==='mc_ko'){
+    var p=document.createElement('div');p.className='qprompt';p.textContent=word+' ('+pos+')';div.appendChild(p);
+    var opts=shuffle([ko].concat(getDecoys(ko)));
+    var optDiv=document.createElement('div');optDiv.className='opts';
+    opts.forEach(function(o,i){
+      var b=document.createElement('button');b.className='obtn';b.textContent=String.fromCharCode(65+i)+'. '+o;
+      b.addEventListener('click',(function(opt,btn,cOpt){return function(){
+        if(answered[idx]!==undefined)return;answered[idx]=opt;
+        var ok=opt===cOpt;if(ok)correct++;else wrong++;updateLive();
+        optDiv.querySelectorAll('.obtn').forEach(function(b2){b2.disabled=true;var t=b2.textContent.slice(3);if(t===cOpt)b2.classList.add('correct');else if(b2===btn&&!ok)b2.classList.add('wrong');});
+        if(document.getElementById('s-rv').checked)showExpl(idx,word,ko,pos,ex);
+      };})(o,b,ko));
+      optDiv.appendChild(b);
+    });
+    div.appendChild(optDiv);
+
+  } else if(type==='write_ko'||type==='write_def'){
+    var wp=document.createElement('div');wp.className='qprompt';wp.textContent=type==='write_ko'?ko:(DEFS[word]||'(see example)');div.appendChild(wp);
+    var wfrow=document.createElement('div');wfrow.className='frow';
+    var winp=document.createElement('input');winp.type='text';winp.className='finp';winp.id='fi_'+idx;winp.placeholder='Type the English word...';
+    var wbtn=document.createElement('button');wbtn.className='btn btn-s';wbtn.textContent='Check';wbtn.type='button';
+    var wfn=(function(input,cw,ci,ck,cp,ce,row){return function(){
+      if(answered[ci]!==undefined)return;var val=input.value.trim();if(!val)return;
+      var ok=val.toLowerCase()===cw.toLowerCase();answered[ci]=val;
+      if(ok){correct++;input.classList.add('correct');}else{wrong++;input.classList.add('wrong');}
+      input.disabled=true;wbtn.disabled=true;
+      var ans=document.createElement('div');ans.style.cssText='font-size:12px;margin-top:5px;font-weight:600;';ans.style.color=ok?'var(--grn)':'var(--red)';ans.textContent=(ok?'✓ Correct! ':'✗ Correct answer: ')+cw;row.appendChild(ans);
+      if(!ok){var hint=document.createElement('div');hint.style.cssText='font-size:11px;margin-top:4px;color:var(--ink3);font-style:italic;';hint.textContent='e.g. '+ce;row.appendChild(hint);}
+      updateLive();if(document.getElementById('s-rv').checked)showExpl(ci,cw,ck,cp,ce);
+    };})(winp,word,idx,ko,pos,ex,wfrow);
+    winp.addEventListener('keydown',function(e){if(e.key==='Enter')wfn();});wbtn.addEventListener('click',wfn);
+    wfrow.appendChild(winp);wfrow.appendChild(wbtn);div.appendChild(wfrow);
+
+  } else if(type==='fill'||type==='fill2'){
+    var sentence=makeFill(word,ex);
+    var p3=document.createElement('div');p3.className='qprompt';p3.style.fontSize='13px';p3.style.fontWeight='400';p3.textContent=sentence;div.appendChild(p3);
+    if(type==='fill2'){var koSF=KO_SENT[ex]||'';if(koSF){var kf=document.createElement('div');kf.style.cssText='font-size:12px;color:#1E6B3C;font-weight:600;margin-top:5px;margin-bottom:.75rem;line-height:1.6;';kf.innerHTML='&#127472;&#127479; '+koSF;div.appendChild(kf);}}
+    var ffrow=document.createElement('div');ffrow.className='frow';
+    var finp=document.createElement('input');finp.type='text';finp.className='finp';finp.id='fi_'+idx;finp.placeholder='Type the missing word...';
+    var fbtn=document.createElement('button');fbtn.className='btn btn-s';fbtn.textContent='Check';fbtn.type='button';
+    var checkFn=(function(input,cw,ci,row){return function(){
+      if(answered[ci]!==undefined)return;var val=input.value.trim().toLowerCase();if(!val)return;
+      var ok=val===cw.toLowerCase();answered[ci]=val;
+      if(ok){correct++;input.classList.add('correct');}else{wrong++;input.classList.add('wrong');}
+      input.disabled=true;fbtn.disabled=true;
+      var ans=document.createElement('div');ans.style.cssText='font-size:12px;margin-top:5px;';ans.style.color=ok?'var(--grn)':'var(--red)';ans.textContent=(ok?'✓ Correct! ':'✗ Answer: ')+cw;row.appendChild(ans);
+      updateLive();if(document.getElementById('s-rv').checked)showExpl(ci,cw,ko,pos,ex);
+    };})(finp,word,idx,ffrow);
+    finp.addEventListener('keydown',function(e){if(e.key==='Enter')checkFn();});fbtn.addEventListener('click',checkFn);
+    ffrow.appendChild(finp);ffrow.appendChild(fbtn);div.appendChild(ffrow);
+
+  } else if(type==='scramble'){
+    var sd=document.createElement('div');
+    var swl=document.createElement('div');swl.style.cssText='font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px;';swl.textContent=word+' ('+pos+')';sd.appendChild(swl);
+    var swk=document.createElement('div');swk.style.cssText='font-size:12px;margin-bottom:.9rem;line-height:1.6;';var koS=KO_SENT[ex]||'';swk.innerHTML='&#127472;&#127479; <span style="color:#1E6B3C;font-weight:600;">'+(koS||ko)+'</span>';sd.appendChild(swk);
+    var instr=document.createElement('div');instr.style.cssText='font-size:11px;color:var(--ink3);margin-bottom:.6rem;';instr.textContent='Click a word to move it to your answer. Click again to return it.';sd.appendChild(instr);
+    var tokens=ex.split(' ');var shuffled=tokens.slice().sort(function(){return Math.random()-.5;});var safety=0;while(shuffled.join(' ')===tokens.join(' ')&&safety<15){shuffled=tokens.slice().sort(function(){return Math.random()-.5;});safety++;}
+    var bkT=document.createElement('div');bkT.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';bkT.textContent='Word Bank';sd.appendChild(bkT);
+    var bankZone=document.createElement('div');bankZone.style.cssText='min-height:50px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:var(--sf);margin-bottom:.9rem;';sd.appendChild(bankZone);
+    var anT=document.createElement('div');anT.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';anT.textContent='Your Answer';sd.appendChild(anT);
+    var ansZone=document.createElement('div');ansZone.style.cssText='min-height:50px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:var(--sf);margin-bottom:.75rem;';sd.appendChild(ansZone);
+    var fb=document.createElement('div');fb.style.cssText='font-size:13px;font-weight:600;min-height:20px;margin-bottom:.5rem;';sd.appendChild(fb);
+    var keyDiv=document.createElement('div');keyDiv.style.cssText='display:none;font-size:12px;color:#1E6B3C;font-style:italic;padding:6px 10px;background:#E3F5EB;border-radius:8px;border-left:3px solid #1E6B3C;margin-bottom:.5rem;';sd.appendChild(keyDiv);
+    function makeChip(text){
+      var chip=document.createElement('span');chip.textContent=text;
+      chip.style.cssText='display:inline-block;padding:7px 13px;background:#fff;border:1.5px solid #b0b8c4;border-radius:20px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none;font-family:inherit;transition:background .15s;';
+      chip.addEventListener('mouseenter',function(){if(!chip.dataset.locked)chip.style.background='#E3EEF7';});
+      chip.addEventListener('mouseleave',function(){if(!chip.dataset.locked)chip.style.background='#fff';});
+      chip.addEventListener('click',function(){if(answered[idx]!==undefined||chip.dataset.locked)return;if(chip.parentElement===bankZone)ansZone.appendChild(chip);else if(chip.parentElement===ansZone)bankZone.appendChild(chip);});
+      return chip;
+    }
+    shuffled.forEach(function(t){bankZone.appendChild(makeChip(t));});
+    var btnRow=document.createElement('div');btnRow.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:.25rem;';
+    var checkBtn=document.createElement('button');checkBtn.textContent='Check ✓';checkBtn.className='btn btn-p';checkBtn.style.fontSize='13px';checkBtn.type='button';
+    checkBtn.addEventListener('click',function(){
+      if(answered[idx]!==undefined)return;var chips=[].slice.call(ansZone.querySelectorAll('span'));if(chips.length===0){fb.textContent='Add words first!';fb.style.color='var(--red)';return;}
+      var attempt=chips.map(function(c){return c.textContent;});var ok=attempt.join(' ')===tokens.join(' ');answered[idx]=attempt.join(' ');
+      var allChips=[].slice.call(bankZone.querySelectorAll('span')).concat([].slice.call(ansZone.querySelectorAll('span')));allChips.forEach(function(c){c.dataset.locked='1';c.style.cursor='default';});
+      if(ok){correct++;fb.textContent='✓ Perfect!';fb.style.color='var(--grn)';ansZone.style.borderColor='var(--grn)';ansZone.style.background='var(--grn-l)';}
+      else{wrong++;fb.textContent='✗ Not quite — check the word order';fb.style.color='var(--red)';ansZone.style.borderColor='var(--red)';ansZone.style.background='var(--red-l)';keyDiv.textContent='✓ '+ex;keyDiv.style.display='block';}
+      checkBtn.disabled=true;resetBtn.disabled=true;updateLive();if(document.getElementById('s-rv').checked)showExpl(idx,word,ko,pos,ex);
+    });
+    var resetBtn=document.createElement('button');resetBtn.textContent='Reset ↺';resetBtn.className='btn btn-s';resetBtn.style.fontSize='13px';resetBtn.type='button';
+    resetBtn.addEventListener('click',function(){if(answered[idx]!==undefined)return;[].slice.call(ansZone.querySelectorAll('span')).forEach(function(c){bankZone.appendChild(c);});fb.textContent='';fb.style.color='';keyDiv.style.display='none';ansZone.style.borderColor='#b0b8c4';ansZone.style.background='var(--sf)';bankZone.style.borderColor='#b0b8c4';bankZone.style.background='var(--sf)';});
+    btnRow.appendChild(checkBtn);btnRow.appendChild(resetBtn);sd.appendChild(btnRow);div.appendChild(sd);
+  } else if(type==='scramble2'){
+    makeScramble2Card(w,idx,div);
+  } else if(type==='scramble3'){
+    makeScramble3Card(w,idx,div);
+  }
+  var expl=document.createElement('div');expl.className='expl';expl.id='expl_'+idx;div.appendChild(expl);
+  return div;
+}
+
+// ── POS TAGGER & CHUNK ──────────────────────────
+var POS_COLORS={'noun':{bg:'#DBEAFE',border:'#3B82F6',color:'#1E3A8A',label:'Noun'},'verb':{bg:'#DCFCE7',border:'#22C55E',color:'#14532D',label:'Verb'},'adj':{bg:'#FEF3C7',border:'#F59E0B',color:'#78350F',label:'Adj/Adv'},'other':{bg:'#F1F5F9',border:'#94A3B8',color:'#334155',label:'Other'}};
+function tagToken(token){var t=token.toLowerCase().replace(/[.,!?;:'"()]/g,'');if(/^[.,!?;:'"()\-]+$/.test(token))return 'other';if(/^(a|an|the|this|that|these|those|it|its|they|their|we|our|you|your|he|his|she|her|i|my)$/.test(t))return 'other';if(/^(in|on|at|to|for|of|from|with|by|as|into|about|over|through|without|not|but|and|or|so|when|because|sometimes|some|how|do|did|just)$/.test(t))return 'other';if(/^(is|are|was|were|be|been|have|has|had|will|would|should|may|might|must|can|could|also|even|really)$/.test(t))return 'verb';if(/(?:ing|ed|ize|ise)$/.test(t)&&t.length>4)return 'verb';if(/(?:ly|ful|less|ous|ive|al|able|ible|ent|ant|ish)$/.test(t))return 'adj';if(/(?:tion|sion|ment|ness|ity|ance|ence|er|or|age)$/.test(t)&&t.length>4)return 'noun';if(/^[A-Z]/.test(token)&&token!==token.toUpperCase())return 'noun';return 'noun';}
+var CHUNK_PALETTE=[{bg:'#DBEAFE',border:'#3B82F6',color:'#1E3A8A'},{bg:'#DCFCE7',border:'#22C55E',color:'#14532D'},{bg:'#FEF3C7',border:'#F59E0B',color:'#78350F'},{bg:'#FCE7F3',border:'#EC4899',color:'#831843'},{bg:'#EDE9FE',border:'#8B5CF6',color:'#3B0764'},{bg:'#FFEDD5',border:'#F97316',color:'#7C2D12'},{bg:'#CFFAFE',border:'#06B6D4',color:'#164E63'},{bg:'#F0FDF4',border:'#4ADE80',color:'#166534'}];
+function chunkSentence(sentence){var words=sentence.split(' '),chunks=[],i=0;while(i<words.length){var w=words[i],wl=w.toLowerCase().replace(/[.,!?;:'"()]/g,'');if(/^(a|an|the|this|that|some|many|no|every|each|any|not)$/.test(wl)){var chunk=[w];if(i+1<words.length)chunk.push(words[i+1]);if(i+2<words.length){var nx=words[i+2].toLowerCase().replace(/[.,!?;:'"()]/g,'');if(!/^(is|are|was|were|be|have|has|had|will|would|can|could|should|may|might|must|to|that|which|who|in|on|at|of|by|from|with|for|and|or|but|,|.)$/.test(nx)){chunk.push(words[i+2]);i+=3;}else{i+=2;}}else{i+=2;}chunks.push(chunk.join(' '));}else if(/^(in|on|at|to|for|of|from|with|by|about|through|without|instead|sometimes|because|when|how|do)$/.test(wl)){var chunk2=[w];if(i+1<words.length)chunk2.push(words[i+1]);if(i+2<words.length){var nx2=words[i+2].toLowerCase().replace(/[.,!?;:'"()]/g,'');if(!/^(in|on|at|to|for|of|from|with|by|and|or|but|,|.|that|which|who|is|are|was|were|will|would|can|could|should|may|might|must)$/.test(nx2)){chunk2.push(words[i+2]);i+=3;}else{i+=2;}}else{i+=2;}chunks.push(chunk2.join(' '));}else if(/^(is|are|was|were|be|been|have|has|had|will|would|shall|should|may|might|must|can|could|do|does|did|not|never|also|even|just|really|easily|correctly|probably)$/.test(wl)){var chunk3=[w];if(i+1<words.length)chunk3.push(words[i+1]);i+=2;chunks.push(chunk3.join(' '));}else{if(i+1<words.length){var nx3=words[i+1].toLowerCase().replace(/[.,!?;:'"()]/g,'');if(/(?:ly)$/.test(nx3)||/^(very|quite|rather|extremely)$/.test(nx3)){chunks.push(w+' '+words[i+1]);i+=2;}else{chunks.push(w);i++;}}else{chunks.push(w);i++;}}}if(chunks.length<3){chunks=[];for(var j=0;j<words.length;j+=2){if(j+1<words.length)chunks.push(words[j]+' '+words[j+1]);else chunks.push(words[j]);}}return chunks;}
+
+function makeScramble2Card(w,idx,div){
+  var word=w[0],pos=w[1],ko=w[2],ex=w[3];var koS2=KO_SENT[ex]||'';
+  var sd=document.createElement('div');
+  var swl=document.createElement('div');swl.style.cssText='font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px;';swl.textContent=word+' ('+pos+')';sd.appendChild(swl);
+  var swk=document.createElement('div');swk.style.cssText='font-size:12px;margin-bottom:.75rem;line-height:1.6;';swk.innerHTML='&#127472;&#127479; <span style="color:#1E6B3C;font-weight:600;">'+(koS2||ko)+'</span>';sd.appendChild(swk);
+  var legend=document.createElement('div');legend.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.75rem;';Object.keys(POS_COLORS).forEach(function(k){var c=POS_COLORS[k];var tag=document.createElement('span');tag.style.cssText='font-size:10px;padding:2px 8px;border-radius:10px;border:1.5px solid '+c.border+';background:'+c.bg+';color:'+c.color+';font-weight:700;';tag.textContent=c.label;legend.appendChild(tag);});sd.appendChild(legend);
+  var instr=document.createElement('div');instr.style.cssText='font-size:11px;color:var(--ink3);margin-bottom:.6rem;';instr.textContent='Words are colour-coded by part of speech. Click to build the sentence.';sd.appendChild(instr);
+  var tokens=ex.split(' ');var shuffled=tokens.slice().sort(function(){return Math.random()-.5;});var safety=0;while(shuffled.join(' ')===tokens.join(' ')&&safety<15){shuffled=tokens.slice().sort(function(){return Math.random()-.5;});safety++;}
+  var bkT=document.createElement('div');bkT.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';bkT.textContent='Word Bank';sd.appendChild(bkT);
+  var bankZone=document.createElement('div');bankZone.style.cssText='min-height:50px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:var(--sf);margin-bottom:.9rem;';sd.appendChild(bankZone);
+  var anT=document.createElement('div');anT.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';anT.textContent='Your Answer';sd.appendChild(anT);
+  var ansZone=document.createElement('div');ansZone.style.cssText='min-height:50px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:var(--sf);margin-bottom:.75rem;';sd.appendChild(ansZone);
+  var fb=document.createElement('div');fb.style.cssText='font-size:13px;font-weight:600;min-height:20px;margin-bottom:.5rem;';sd.appendChild(fb);
+  var keyDiv=document.createElement('div');keyDiv.style.cssText='display:none;font-size:12px;color:#1E6B3C;font-style:italic;padding:6px 10px;background:#E3F5EB;border-radius:8px;border-left:3px solid #1E6B3C;margin-bottom:.5rem;';sd.appendChild(keyDiv);
+  function makeCC(text){var pt=tagToken(text),c=POS_COLORS[pt]||POS_COLORS['other'];var chip=document.createElement('span');chip.style.cssText='display:inline-block;padding:6px 11px;background:'+c.bg+';border:1.5px solid '+c.border+';border-radius:20px;font-size:13px;color:'+c.color+';cursor:pointer;user-select:none;font-family:inherit;transition:all .15s;margin:2px;';chip.textContent=text;chip.addEventListener('click',function(){if(answered[idx]!==undefined||chip.dataset.locked)return;if(chip.parentElement===bankZone)ansZone.appendChild(chip);else if(chip.parentElement===ansZone)bankZone.appendChild(chip);});return chip;}
+  shuffled.forEach(function(t){bankZone.appendChild(makeCC(t));});
+  var btnRow=document.createElement('div');btnRow.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:.25rem;';
+  var checkBtn=document.createElement('button');checkBtn.textContent='Check ✓';checkBtn.className='btn btn-p';checkBtn.style.fontSize='13px';checkBtn.type='button';
+  checkBtn.addEventListener('click',function(){if(answered[idx]!==undefined)return;var chips=[].slice.call(ansZone.querySelectorAll('span'));if(chips.length===0){fb.textContent='Add words first!';fb.style.color='var(--red)';return;}var attempt=chips.map(function(c){return c.textContent;});var ok=attempt.join(' ')===tokens.join(' ');answered[idx]=attempt.join(' ');var allChips=[].slice.call(bankZone.querySelectorAll('span')).concat([].slice.call(ansZone.querySelectorAll('span')));allChips.forEach(function(c){c.dataset.locked='1';c.style.cursor='default';});if(ok){correct++;fb.textContent='✓ Perfect!';fb.style.color='var(--grn)';ansZone.style.borderColor='var(--grn)';ansZone.style.background='var(--grn-l)';}else{wrong++;fb.textContent='✗ Not quite — check the word order';fb.style.color='var(--red)';ansZone.style.borderColor='var(--red)';ansZone.style.background='var(--red-l)';keyDiv.textContent='✓ '+ex;keyDiv.style.display='block';}checkBtn.disabled=true;resetBtn.disabled=true;updateLive();if(document.getElementById('s-rv').checked)showExpl(idx,word,ko,pos,ex);});
+  var resetBtn=document.createElement('button');resetBtn.textContent='Reset ↺';resetBtn.className='btn btn-s';resetBtn.style.fontSize='13px';resetBtn.type='button';resetBtn.addEventListener('click',function(){if(answered[idx]!==undefined)return;[].slice.call(ansZone.querySelectorAll('span')).forEach(function(c){bankZone.appendChild(c);});fb.textContent='';fb.style.color='';keyDiv.style.display='none';ansZone.style.borderColor='#b0b8c4';ansZone.style.background='var(--sf)';bankZone.style.borderColor='#b0b8c4';bankZone.style.background='var(--sf)';});
+  btnRow.appendChild(checkBtn);btnRow.appendChild(resetBtn);sd.appendChild(btnRow);div.appendChild(sd);
+}
+
+function makeScramble3Card(w,idx,div){
+  var word=w[0],pos=w[1],ko=w[2],ex=w[3];var koS3=KO_SENT[ex]||'';
+  var s3=document.createElement('div');
+  var swl3=document.createElement('div');swl3.style.cssText='font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px;';swl3.textContent=word+' ('+pos+')';s3.appendChild(swl3);
+  var swk3=document.createElement('div');swk3.style.cssText='font-size:12px;margin-bottom:.75rem;line-height:1.6;';swk3.innerHTML='&#127472;&#127479; <span style="color:#1E6B3C;font-weight:600;">'+(koS3||ko)+'</span>';s3.appendChild(swk3);
+  var instr3=document.createElement('div');instr3.style.cssText='font-size:11px;color:var(--ink3);margin-bottom:.6rem;';instr3.textContent='Click a chunk to move it. Each colour is a phrase group.';s3.appendChild(instr3);
+  var chunks3=chunkSentence(ex);var shuffledC=chunks3.slice().sort(function(){return Math.random()-.5;});var safety3=0;while(shuffledC.join('|')===chunks3.join('|')&&safety3<15){shuffledC=chunks3.slice().sort(function(){return Math.random()-.5;});safety3++;}
+  var bkT3=document.createElement('div');bkT3.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';bkT3.textContent='Chunk Bank';s3.appendChild(bkT3);
+  var bank3=document.createElement('div');bank3.style.cssText='min-height:54px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;background:var(--sf);margin-bottom:.9rem;align-content:flex-start;';s3.appendChild(bank3);
+  var anT3=document.createElement('div');anT3.style.cssText='font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;';anT3.textContent='Your Answer';s3.appendChild(anT3);
+  var ans3=document.createElement('div');ans3.style.cssText='min-height:54px;border:2px dashed #b0b8c4;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;background:var(--sf);margin-bottom:.75rem;align-content:flex-start;';s3.appendChild(ans3);
+  var fb3=document.createElement('div');fb3.style.cssText='font-size:13px;font-weight:600;min-height:20px;margin-bottom:.5rem;';s3.appendChild(fb3);
+  var key3=document.createElement('div');key3.style.cssText='display:none;font-size:12px;color:#1E6B3C;font-style:italic;padding:6px 10px;background:#E3F5EB;border-radius:8px;border-left:3px solid #1E6B3C;margin-bottom:.5rem;';s3.appendChild(key3);
+  var ccm={};chunks3.forEach(function(chunk,ci){ccm[chunk]=CHUNK_PALETTE[ci%CHUNK_PALETTE.length];});
+  function makeCkChip(text){var c=ccm[text]||CHUNK_PALETTE[0];var chip=document.createElement('span');chip.textContent=text;chip.style.cssText='display:inline-block;padding:8px 14px;background:'+c.bg+';border:2px solid '+c.border+';border-radius:12px;font-size:13px;color:'+c.color+';cursor:pointer;user-select:none;font-family:inherit;font-weight:600;line-height:1.4;';chip.addEventListener('click',function(){if(answered[idx]!==undefined||chip.dataset.locked)return;if(chip.parentElement===bank3)ans3.appendChild(chip);else if(chip.parentElement===ans3)bank3.appendChild(chip);});return chip;}
+  shuffledC.forEach(function(t){bank3.appendChild(makeCkChip(t));});
+  var btnRow3=document.createElement('div');btnRow3.style.cssText='display:flex;gap:8px;flex-wrap:wrap;';
+  var chkBtn3=document.createElement('button');chkBtn3.textContent='Check ✓';chkBtn3.className='btn btn-p';chkBtn3.style.fontSize='13px';chkBtn3.type='button';
+  chkBtn3.addEventListener('click',function(){if(answered[idx]!==undefined)return;var placed=[].slice.call(ans3.querySelectorAll('span'));if(placed.length===0){fb3.textContent='Move chunks first!';fb3.style.color='var(--red)';return;}var recon=placed.map(function(c){return c.textContent;}).join(' ');var ok3=recon===ex;answered[idx]=recon;var all3=[].slice.call(bank3.querySelectorAll('span')).concat([].slice.call(ans3.querySelectorAll('span')));all3.forEach(function(c){c.dataset.locked='1';c.style.cursor='default';});if(ok3){correct++;fb3.textContent='✓ Perfect!';fb3.style.color='var(--grn)';ans3.style.borderColor='var(--grn)';ans3.style.background='var(--grn-l)';}else{wrong++;fb3.textContent='✗ Not quite — check the chunk order';fb3.style.color='var(--red)';ans3.style.borderColor='var(--red)';ans3.style.background='var(--red-l)';key3.textContent='✓ '+ex;key3.style.display='block';}chkBtn3.disabled=true;rstBtn3.disabled=true;updateLive();if(document.getElementById('s-rv').checked)showExpl(idx,word,ko,pos,ex);});
+  var rstBtn3=document.createElement('button');rstBtn3.textContent='Reset ↺';rstBtn3.className='btn btn-s';rstBtn3.style.fontSize='13px';rstBtn3.type='button';rstBtn3.addEventListener('click',function(){if(answered[idx]!==undefined)return;[].slice.call(ans3.querySelectorAll('span')).forEach(function(c){bank3.appendChild(c);});fb3.textContent='';fb3.style.color='';key3.style.display='none';key3.textContent='';ans3.style.borderColor='#b0b8c4';ans3.style.background='var(--sf)';});
+  btnRow3.appendChild(chkBtn3);btnRow3.appendChild(rstBtn3);s3.appendChild(btnRow3);div.appendChild(s3);
+}
+
+// ── RESULTS ─────────────────────────────────────
+function showScore(){
+  var total=quizWords.length,done=correct+wrong,pct=done>0?Math.round(correct/done*100):0;
+  document.getElementById('s-quiz').style.display='none';document.getElementById('s-score').style.display='block';
+  var taskLabels={'mc':'📚 Multiple choice 객관식','fi':'✏️ Fill in the blank','fi2':'✏️ Fill in the blank + 🇰🇷','w1':'✍️ Type 1 — Korean → English','w2':'✍️ Type 2 — Definition → English','scr':'🔀 Sentence Scramble','scr2':'🌈 Medium Scramble','scr3':'🧩 Easy Scramble — Chunks'};
+  var tEl=document.getElementById('sc-tasktype');if(tEl)tEl.textContent=taskLabels[quizMode]||quizMode;
+
+  // Show which lessons/entries were selected
+  var selEl=document.getElementById('sc-selection');
+  if(selEl){
+    selEl.innerHTML='';
+    // Group selected tags by lesson
+    LESSONS.forEach(function(lesson){
+      var selectedDates=lesson.dates.filter(function(d){return sSel.has(d.tag);});
+      if(selectedDates.length===0) return;
+      // Lesson label
+      var lessonTag=document.createElement('span');
+      lessonTag.style.cssText='font-size:10px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--acc);color:#fff;';
+      lessonTag.textContent='📁 '+lesson.label.split(' — ')[0];
+      selEl.appendChild(lessonTag);
+      // Individual date/tip tags
+      selectedDates.forEach(function(d){
+        var tag=document.createElement('span');
+        tag.style.cssText='font-size:10px;font-weight:600;padding:3px 9px;border-radius:12px;background:#E3EEF7;color:var(--acc);';
+        tag.textContent=d;
+        selEl.appendChild(tag);
+      });
+    });
+  }
+  // Show which lessons/tags were selected
+  var selEl=document.getElementById('sc-selection');
+  if(selEl){
+    selEl.innerHTML='';
+    // Collect unique tags from quizWords
+    var usedTags=[...new Set(quizWords.map(function(w){return w[4];}))];
+    // Group by lesson
+    LESSONS.forEach(function(lesson){
+      var lessonTags=lesson.dates.filter(function(d){return usedTags.indexOf(d.tag)>-1;});
+      if(lessonTags.length===0)return;
+      // Lesson label badge
+      var lb=document.createElement('span');
+      lb.style.cssText='font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--acc);color:#fff;';
+      // Shorten label to just "Lesson 1" etc.
+      lb.textContent='📁 '+lesson.label.split('—')[0].trim();
+      selEl.appendChild(lb);
+      // Individual tag badges
+      lessonTags.forEach(function(tag){
+        var tb=document.createElement('span');
+        tb.style.cssText='font-size:11px;padding:3px 9px;border-radius:12px;background:#E3EEF7;color:var(--acc);font-weight:600;';
+        tb.textContent=tag;
+        selEl.appendChild(tb);
+      });
+    });
+  }
+  document.getElementById('sc-emoji').textContent=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'👍':'💪';
+  document.getElementById('sc-pct').textContent=pct+'%';
+  var name=document.getElementById('s-name').value;document.getElementById('sc-sub').textContent=(name?name+' — ':'')+correct+' / '+total+' correct';
+  var now=new Date(),days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var hh=now.getHours(),mm=now.getMinutes(),ss=now.getSeconds(),ampm=hh>=12?'PM':'AM';hh=hh%12||12;
+  document.getElementById('sc-datetime').textContent='📅 '+days[now.getDay()]+', '+months[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear()+'  ·  🕐 '+hh+':'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss+' '+ampm;
+  var msg,bg,color;
+  if(pct===100){msg="🌟 Perfect score! You're absolutely amazing!";bg='#FFF8E1';color='#E65100';}
+  else if(pct>=90){msg="🏆 Excellent work! You've mastered this vocabulary!";bg='#E8F5E9';color='#1B5E20';}
+  else if(pct>=80){msg="🎉 Great job! Just a little more practice!";bg='#E3F2FD';color='#0D47A1';}
+  else if(pct>=70){msg="👍 Good effort! Review the words you missed!";bg='#E8EAF6';color='#1A237E';}
+  else if(pct>=50){msg="💪 Keep going! Every mistake is a chance to learn!";bg='#FFF3E0';color='#E65100';}
+  else{msg="📖 Study the word list again and try once more!";bg='#FCE4EC';color='#880E4F';}
+  var encEl=document.getElementById('sc-encourage');encEl.textContent=msg;encEl.style.background=bg;encEl.style.color=color;encEl.style.border='1.5px solid '+color;
+  document.getElementById('sc-grid').innerHTML='<div class="sbox"><div class="v">'+correct+'</div><div class="l">Correct ✓</div></div><div class="sbox"><div class="v">'+wrong+'</div><div class="l">Wrong ✗</div></div><div class="sbox"><div class="v">'+(total-done)+'</div><div class="l">Skipped</div></div><div class="sbox"><div class="v">'+pct+'%</div><div class="l">Score</div></div>';
+  var rl=document.getElementById('sc-review'),wrongs=[];
+  quizWords.forEach(function(w,i){var a=answered[i];if(a===undefined||a==='revealed')return;if(a.toLowerCase()!==w[0].toLowerCase()&&a!==w[2])wrongs.push(w);});
+  if(!wrongs.length){rl.innerHTML='<p style="font-size:13px;color:var(--grn);">No wrong answers — great work! 🎉</p>';return;}
+  rl.innerHTML=wrongs.map(function(w){var def=DEFS[w[0]]?'<span style="color:var(--acc);font-size:11px;font-style:italic;">💡 '+DEFS[w[0]]+'</span><br>':'';return '<div class="ritem"><div class="rword">'+w[0]+' <span style="font-size:11px;color:var(--ink3);">'+w[1]+'</span></div><div class="rans">'+def+'<span style="color:var(--grn);">✓ '+w[2]+'</span><br><span style="color:var(--ink3);font-size:11px;font-style:italic;">'+w[3]+'</span></div></div>';}).join('');
+}
+
+// ── DOMContentLoaded ────────────────────────────
+document.addEventListener('DOMContentLoaded',function(){
+  ['teacher','student','read'].forEach(function(tab){
+    document.getElementById('tab-btn-'+tab).addEventListener('click',function(){
+      document.querySelectorAll('.nav-tab').forEach(function(b){b.classList.remove('active');});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+      this.classList.add('active');document.getElementById('panel-'+tab).classList.add('active');
+    });
+  });
+  buildGrid('tq-grid',tSel,'tq-ctr');buildGrid('sq-grid',sSel,'sq-ctr');
+  toggleCat('vocab');
+  var ni=document.getElementById('s-name');if(ni)ni.addEventListener('input',function(){this.style.borderColor='var(--bds)';});
+
+  document.getElementById('tq-all').addEventListener('click',function(){
+    document.querySelectorAll('#tq-grid .lesson-folder').forEach(function(folder){
+      var lbtn=folder.querySelector('.lesson-btn');
+      var body=folder.querySelector('.lesson-body');
+      if(lbtn) lbtn.classList.add('open');
+      if(body) body.classList.add('open');
+    });
+    document.querySelectorAll('#tq-grid .qbtn').forEach(function(b){b.classList.add('on');});
+    LESSONS.forEach(function(l){l.dates.forEach(function(d){tSel.add(d.tag);});});
+    updateCtr(tSel,'tq-ctr');
+  });
+  document.getElementById('tq-clr').addEventListener('click',function(){document.querySelectorAll('#tq-grid .qbtn').forEach(function(b){b.classList.remove('on');});tSel.clear();updateCtr(tSel,'tq-ctr');});
+  document.getElementById('sq-all').addEventListener('click',function(){
+    document.querySelectorAll('#sq-grid .lesson-folder').forEach(function(folder){
+      var lbtn=folder.querySelector('.lesson-btn');
+      var body=folder.querySelector('.lesson-body');
+      if(lbtn) lbtn.classList.add('open');
+      if(body) body.classList.add('open');
+    });
+    document.querySelectorAll('#sq-grid .qbtn').forEach(function(b){b.classList.add('on');});
+    LESSONS.forEach(function(l){l.dates.forEach(function(d){sSel.add(d.tag);});});
+    updateCtr(sSel,'sq-ctr');
+  });
+  document.getElementById('sq-clr').addEventListener('click',function(){document.querySelectorAll('#sq-grid .qbtn').forEach(function(b){b.classList.remove('on');});sSel.clear();updateCtr(sSel,'sq-ctr');});
+
+  ['mc','fi','fi2','w1','w2','scr','scr2','scr3'].forEach(function(m){
+    var el=document.getElementById('mode-'+m);if(!el)return;
+    el.addEventListener('click',function(e){e.stopPropagation();quizMode=m;['mc','fi','fi2','w1','w2','scr','scr2','scr3'].forEach(function(id){var el2=document.getElementById('mode-'+id);if(el2)el2.classList.toggle('sel',id===m);});});
+  });
+
+  document.getElementById('t-prev-btn').addEventListener('click',function(){
+    var words=WL.filter(function(x){return tSel.has(x[4]);});if(document.getElementById('t-sh').checked)words=shuffle(words);
+    if(!words.length){showStatus('t-status','Please select at least one entry.','er');return;}
+    var oKo=document.getElementById('t-ko').checked,oEn=document.getElementById('t-en').checked,oFi=document.getElementById('t-fi').checked,oPo=document.getElementById('t-po').checked;
+    if(!oKo&&!oEn&&!oFi&&!oPo){showStatus('t-status','Select at least one column.','er');return;}
+    var h='<table style="width:100%;border-collapse:collapse;"><tr style="background:var(--acc);color:#fff;"><th style="padding:5px 7px;font-size:11px;">#</th><th style="padding:5px 7px;font-size:11px;">Entry</th><th style="padding:5px 7px;font-size:11px;">Word</th>';
+    if(oKo)h+='<th style="padding:5px 7px;font-size:11px;">① Korean</th>';if(oEn)h+='<th style="padding:5px 7px;font-size:11px;">② English</th>';if(oFi)h+='<th style="padding:5px 7px;font-size:11px;">③ Fill-blank</th>';if(oPo)h+='<th style="padding:5px 7px;font-size:11px;">④ POS</th>';h+='</tr>';
+    words.slice(0,8).forEach(function(row,i){var bg=i%2?'background:var(--sf2)':'';h+='<tr style="'+bg+'"><td style="padding:4px 7px;">'+(i+1)+'</td><td style="padding:4px 7px;font-size:10px;font-weight:700;">'+row[4]+'</td><td style="padding:4px 7px;font-weight:600;">'+row[0]+'</td>';if(oKo)h+='<td style="padding:4px 7px;color:var(--ink3);">___________</td>';if(oEn)h+='<td style="padding:4px 7px;color:var(--ink3);">___________</td>';if(oFi)h+='<td style="padding:4px 7px;font-size:11px;color:var(--ink2);">'+makeFill(row[0],row[3]).substring(0,55)+'...</td>';if(oPo)h+='<td style="padding:4px 7px;color:var(--ink3);">___________</td>';h+='</tr>';});
+    if(words.length>8)h+='<tr><td colspan="10" style="padding:4px 7px;color:var(--ink3);font-size:11px;">...and '+(words.length-8)+' more</td></tr>';
+    h+='</table>';document.getElementById('t-preview').innerHTML=h;showStatus('t-status','Preview: '+words.length+' words','ok');
+  });
+
+  document.getElementById('t-gen-btn').addEventListener('click',function(){
+    var words=WL.filter(function(x){return tSel.has(x[4]);});if(document.getElementById('t-sh').checked)words=shuffle(words);
+    if(!words.length){showStatus('t-status','Please select at least one entry.','er');return;}
+    var oKo=document.getElementById('t-ko').checked,oEn=document.getElementById('t-en').checked,oFi=document.getElementById('t-fi').checked,oPo=document.getElementById('t-po').checked,oKy=document.getElementById('t-ky').checked;
+    var cls=document.getElementById('t-cls').value||'';if(!oKo&&!oEn&&!oFi&&!oPo){showStatus('t-status','Select at least one column.','er');return;}
+    var wb=XLSX.utils.book_new(),today=new Date().toISOString().slice(0,10);
+    var qs=[["두산(윤) 중2 영어 Vocabulary Quiz"],['Total: '+words.length+' words   |   Date: '+today+(cls?' | Class: '+cls:'')],['Name:','','Score:','/ '+words.length],[]];
+    var hdr=['#','Entry','Word / Phrase'];if(oKo)hdr.push('① Korean meaning');if(oEn)hdr.push('② English word');if(oFi)hdr.push('③ Fill in the blank');if(oPo)hdr.push('④ Part of speech');qs.push(hdr);
+    words.forEach(function(w,i){var row=[i+1,w[4],w[0]];if(oKo)row.push('');if(oEn)row.push('');if(oFi)row.push(makeFill(w[0],w[3]));if(oPo)row.push('');qs.push(row);});
+    var wsQ=XLSX.utils.aoa_to_sheet(qs);wsQ['!cols']=[{wch:4},{wch:8},{wch:28},{wch:28},{wch:24},{wch:60},{wch:16}];XLSX.utils.book_append_sheet(wb,wsQ,'Quiz');
+    if(oKy){var ks=[["ANSWER KEY — 두산(윤) 중2 Vocabulary Quiz"],[words.length+' words'],[]];var kh=['#','Entry','Word','POS'];if(oKo)kh.push('① Korean');if(oEn)kh.push('② English');if(oFi)kh.push('③ Answer');if(oPo)kh.push('④ POS');ks.push(kh);words.forEach(function(w,i){var r=[i+1,w[4],w[0],w[1]];if(oKo)r.push(w[2]);if(oEn)r.push(w[0]);if(oFi)r.push(w[0]);if(oPo)r.push(w[1]);ks.push(r);});ks.push([]);ks.push(['— Example Sentences —']);words.forEach(function(w,i){ks.push([i+1,w[0],w[3]]);});var wsK=XLSX.utils.aoa_to_sheet(ks);wsK['!cols']=[{wch:4},{wch:8},{wch:28},{wch:14},{wch:28},{wch:28},{wch:60},{wch:16}];XLSX.utils.book_append_sheet(wb,wsK,'Answer Key');}
+    XLSX.writeFile(wb,"vocab_doosanyoon_z2_"+today+".xlsx");showStatus('t-status','Downloaded! ('+words.length+' words)','ok');
+  });
+
+  document.getElementById('s-start').addEventListener('click',function(){
+    var nameVal=document.getElementById('s-name').value.trim();
+    if(!nameVal){document.getElementById('s-name').style.borderColor='var(--red)';document.getElementById('s-name').focus();showStatus('s-status','이름을 입력해 주세요!','er');return;}
+    document.getElementById('s-name').style.borderColor='var(--bds)';
+    var words=WL.filter(function(w){return sSel.has(w[4]);});
+    if(words.length<4){showStatus('s-status','Please select entries with at least 4 words.','er');return;}
+    if(document.getElementById('s-sh').checked)words=shuffle(words);
+    quizWords=words;answered={};correct=0;wrong=0;
+    document.getElementById('s-setup').style.display='none';document.getElementById('s-quiz').style.display='block';document.getElementById('s-score').style.display='none';
+    updateLive();renderQuiz();
+  });
+
+  document.getElementById('s-reveal').addEventListener('click',function(){
+    quizWords.forEach(function(w,i){if(answered[i]!==undefined)return;answered[i]='revealed';var card=document.getElementById('card_'+i);if(!card)return;card.querySelectorAll('.obtn').forEach(function(b){b.disabled=true;var t=b.textContent.slice(3);if(t===w[2]||t===w[0])b.classList.add('reveal');});var inp=document.getElementById('fi_'+i);if(inp){inp.disabled=true;inp.value=w[0];inp.classList.add('reveal');}showExpl(i,w[0],w[2],w[1],w[3]);});updateLive();
+  });
+  document.getElementById('s-results').addEventListener('click',showScore);
+  document.getElementById('sc-retry').addEventListener('click',function(){document.getElementById('s-score').style.display='none';answered={};correct=0;wrong=0;if(document.getElementById('s-sh').checked)quizWords=shuffle(quizWords);document.getElementById('s-quiz').style.display='block';updateLive();renderQuiz();});
+  document.getElementById('sc-new').addEventListener('click',function(){document.getElementById('s-score').style.display='none';document.getElementById('s-setup').style.display='block';});
+});
+</script>
+</body>
+</html>

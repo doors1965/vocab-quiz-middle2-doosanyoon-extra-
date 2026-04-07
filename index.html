@@ -148,6 +148,7 @@ input[type=text]:focus{border-color:var(--acc);}
     <button class="read-tab on" onclick="switchRead('추가1')">Funny Idioms</button>
     <button class="read-tab" onclick="switchRead('추가2')">The Miser</button>
     <button class="read-tab" onclick="switchRead('추가3')">Cornwall</button>
+    <button class="read-tab" onclick="switchRead('추가4')">A Caring Friend</button>
   </div>
 
   <!-- 추가1 -->
@@ -175,6 +176,15 @@ input[type=text]:focus{border-color:var(--acc);}
       <p style="font-size:13px;color:var(--ink2);line-height:1.8;">Cornwall <mark>is located</mark> at the <mark>westernmost</mark> part of the South West Peninsula of the U.K. Cornwall's <mark>unique</mark> culture, <mark>spectacular</mark> <mark>landscape</mark>, and <mark>mild</mark> climate make it a popular <mark>tourist destination</mark>. This special place <mark>is famous for</mark> its many miles of beaches and <mark>cliffs</mark>, country gardens, museums, and <mark>unique</mark> <mark>attractions</mark> such as the Minack Theatre and St Michael's Mount.<br><br>
       The Minack Theatre is a world-famous <mark>open-air</mark> theater, on the cliffs of Cornwall's coast. It <mark>looks like</mark> a thousand-year-old theater, but it is <mark>actually</mark> about 100 years old. Visitors can <mark>explore</mark> this <mark>awesome</mark> cliff theater and enjoy dramas, musicals, and opera.<br><br>
       St Michael's Mount is like something from a <mark>fairy tale</mark>. It's a small island, but you can go there by boat or <mark>on foot</mark>. You can <mark>climb up</mark> to the castle and see the great view of the sea. You can also visit the beautiful gardens and <mark>discover</mark> special plants and flowers.</p>
+    </div>
+  </div>
+  <!-- 추가4 -->
+  <div class="read-panel" id="read-추가4">
+    <div class="card">
+      <div class="ct">추가4 — A Caring Friend</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.8;"><strong>Making</strong> true friends is hard. Keeping them is even harder. To keep a good <mark>friendship</mark>, you need to <mark>care about</mark> others. Then, how do you care about someone? Caring about others does not mean just doing something good for them. You should think about their <mark>feelings</mark> and understand their situations.<br><br>
+      <mark>Imagine</mark> that your friend <mark>shows up</mark> to school with a <mark>terrible</mark> <mark>haircut</mark>. What would you say? "Ha ha! Is it Halloween?" or "Don't worry. It's not <mark>that</mark> bad." Which one would you pick? Would you think about your friend's feelings? Maybe you <mark>hurt</mark> your friend's <mark>feelings</mark>. Now imagine that you are in your friend's situation. Do you want to hear the same words from your friend? Probably not.<br><br>
+      Do you know the <mark>saying</mark>, "<mark>Put yourself in other people's shoes</mark>"? It means you need to understand others' situations. <mark>Practice</mark> putting yourself in other people's shoes, and you will be a great friend.</p>
     </div>
   </div>
 
@@ -314,9 +324,10 @@ var LESSONS=[
   {label:'Lesson 1', dates:[
     {tag:'추가1', title:'Funny Idioms'},
     {tag:'추가2', title:'The Miser'},
-    {tag:'추가3', title:'Cornwall'}
+    {tag:'추가3', title:'Cornwall'},
+    {tag:'추가4', title:'A Caring Friend'}
   ]}
-  // {label:'Lesson 2', dates:[{tag:'추가4',title:'...'},{tag:'추가5',title:'...'},{tag:'추가6',title:'...'}]}
+  // {label:'Lesson 2', dates:[{tag:'추가5',title:'...'},{tag:'추가6',title:'...'}]}
 ];
 
 // ── WORD LIST ───────────────────────────────────────────────────────────
@@ -371,8 +382,23 @@ var WL=[
 ["fairy tale","n. phrase","동화","St Michael's Mount is like something from a fairy tale.","추가3"],
 ["on foot","adv. phrase","걸어서","You can go there by boat or on foot.","추가3"],
 ["climb up","phrasal v.","올라가다","You can climb up to the castle and see the great view of the sea.","추가3"],
-["discover","v.","발견하다","You can also visit the beautiful gardens and discover special plants and flowers.","추가3"]
+["discover","v.","발견하다","You can also visit the beautiful gardens and discover special plants and flowers.","추가3"],
 // ── Lesson 2 onwards: append here ──
+// ── 추가지문 Lesson 2 — A Caring Friend ──
+["make a friend","phrasal v.","친구를 사귀다","Making true friends is hard.","추가4"],
+["true friend","n. phrase","진정한 친구","Making true friends is hard.","추가4"],
+["friendship","n.","우정","To keep a good friendship, you need to care about others.","추가4"],
+["care about","phrasal v.","~을 신경 쓰다, 배려하다","You need to care about others.","추가4"],
+["feeling","n.","감정, 기분 (~s, 주로 복수형으로 나타냄)","You should think about their feelings and understand their situations.","추가4"],
+["imagine","v.","상상하다","Imagine that your friend shows up to school with a terrible haircut.","추가4"],
+["show up","phrasal v.","나타나다","Imagine that your friend shows up to school with a terrible haircut.","추가4"],
+["terrible","adj.","끔찍한, 형편없는","Imagine that your friend shows up to school with a terrible haircut.","추가4"],
+["haircut","n.","이발, 머리깎기","Imagine that your friend shows up to school with a terrible haircut.","추가4"],
+["hurt","v.","상처 주다","Maybe you hurt your friend's feelings.","추가4"],
+["saying","n.","격언, 속담","Do you know the saying, \"Put yourself in other people's shoes\"?","추가4"],
+["put oneself in someone's shoes","idiom","다른 사람의 입장이 되어보다","Do you know the saying, \"Put yourself in other people's shoes\"?","추가4"],
+["practice","v.","실천하다, 연습하다","Practice putting yourself in other people's shoes.","추가4"],
+["that","adv.","그렇게","Don\'t worry. It\'s not that bad.","추가4"]
 ];
 
 var DEFS={
@@ -423,7 +449,21 @@ var DEFS={
 "fairy tale":"a traditional story with magical events and characters",
 "on foot":"by walking rather than using a vehicle",
 "climb up":"to go upward using your hands and feet, or by walking up",
-"discover":"to find or learn about something for the first time"
+"discover":"to find or learn about something for the first time",
+"make a friend":"to begin a friendly relationship with someone",
+"true friend":"a person who is genuinely loyal and caring toward you",
+"friendship":"a relationship between people who like and trust each other",
+"care about":"to feel concern or interest for someone's wellbeing",
+"feeling":"an emotion or sensation; usually used in plural (feelings)",
+"imagine":"to form a picture or idea of something in your mind",
+"show up":"to arrive or appear somewhere",
+"terrible":"very bad or unpleasant",
+"haircut":"the act of cutting hair; the style in which hair is cut",
+"hurt":"to cause emotional pain or distress to someone",
+"saying":"a well-known phrase that expresses a general truth or advice",
+"put oneself in someone's shoes":"to imagine being in another person's situation",
+"practice":"to do something repeatedly to get better; to actually do something",
+"that":"used to emphasize how much or to what degree"
 };
 
 var KO_SENT={
@@ -458,7 +498,16 @@ var KO_SENT={
 "There are many funny idioms in English based on weather and climate.":"영어에는 날씨와 기후에 기반한 재미있는 관용어가 많이 있다.",
 "He dug a big hole and hid his gold in it.":"그는 큰 구멍을 파고 그 안에 금을 숨겼다.",
 "You can climb up to the castle and see the great view of the sea.":"성까지 올라가서 멋진 바다 경치를 볼 수 있다.",
-"You can also visit the beautiful gardens and discover special plants and flowers.":"아름다운 정원을 방문하고 특별한 식물과 꽃을 발견할 수도 있다."
+"You can also visit the beautiful gardens and discover special plants and flowers.":"아름다운 정원을 방문하고 특별한 식물과 꽃을 발견할 수도 있다.",
+"Making true friends is hard.":"진정한 친구를 사귀는 것은 어렵다.",
+"To keep a good friendship, you need to care about others.":"좋은 우정을 유지하려면, 다른 사람들을 배려해야 한다.",
+"You need to care about others.":"당신은 다른 사람들을 신경 써야 한다.",
+"You should think about their feelings and understand their situations.":"그들의 감정을 생각하고 그들의 상황을 이해해야 한다.",
+"Imagine that your friend shows up to school with a terrible haircut.":"당신의 친구가 형편없는 머리 모양을 하고 학교에 나타난다고 상상해 보라.",
+"Maybe you hurt your friend's feelings.":"아마도 당신은 친구의 감정을 상처 입혔을 것이다.",
+"Do you know the saying, \"Put yourself in other people's shoes\"?":"'다른 사람의 입장이 되어보라'는 격언을 알고 있나요?",
+"Practice putting yourself in other people's shoes.":"다른 사람의 입장이 되어보는 것을 실천하라.",
+"Don't worry. It's not that bad.":"걱정하지 마. 그렇게 나쁘지 않아."
 };
 
 // ── STATE ───────────────────────────────────────
